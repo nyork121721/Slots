@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title>Slot Machine</title>
+        <script src="https://freecsc.com/random.js"></script>
+        <script>
+        numTokens = 20;
+        numSpins = 0;
+
+            function Spin() {
+                spin1 = RandomInt(1,4);
+                spin2 = RandomInt(1,4);
+                spin3 = RandomInt(1,4);
+
+                if (spin1 == 1) {
+                    reel1Img.src = "https://freecsc.com/Images/lemon.png";
+                } else if (spin1 == 2) {
+                    reel1Img.src = "https://freecsc.com/Images/cherry.png";
+                } else if (spin1 == 3) {
+                    reel1Img.src = "https://freecsc.com/Images/banana.png";
+                } else {
+                    reel1Img.src = "https://freecsc.com/Images/melon.png";
+                }
+
+                if (spin2 == 1) {
+                    reel2Img.src = "https://freecsc.com/Images/lemon.png";
+                } else if (spin2 == 2) {
+                    reel2Img.src = "https://freecsc.com/Images/cherry.png";
+                } else if (spin2 == 3) {
+                    reel2Img.src = "https://freecsc.com/Images/banana.png";
+                } else {
+                    reel2Img.src = "https://freecsc.com/Images/melon.png";
+                }
+
+                if (spin3 == 1) {
+                    reel3Img.src = "https://freecsc.com/Images/lemon.png";
+                } else if (spin3 == 2) {
+                    reel3Img.src = "https://freecsc.com/Images/cherry.png";
+                } else if (spin3 == 3) {
+                    reel3Img.src = "https://freecsc.com/Images/banana.png";
+                } else {
+                    reel3Img.src = "https://freecsc.com/Images/melon.png";
+                }
+
+                if (spin1 == spin2 && spin1 == spin3 && numTokens>0) {
+                    numTokens = numTokens + 14;
+                    numSpins = numSpins + 1;
+                    resultP.innerHTML = 'Congratulations! You won 50 tokens! <br>You have ' + numTokens + ' tokens remaining.<br>You have spun ' + numSpins + ' times ';
+                } else {
+                    numTokens = numTokens - 1;
+                    numSpins = numSpins + 1;
+                    resultP.innerHTML = 'You lost. Spin Again!<br>You have ' + numTokens +' tokens remaining.<br>You have spun ' + numSpins + ' times ';
+                }
+                if (numTokens<=0) {
+                    resultP.innerHTML = 'You lost all your tokens! Press the restart button.';
+                }
+            }
+
+            function Reset() {
+                numTokens = 20
+                numSpins = 0
+                resultP.innerHTML = "&nbsp;";
+                reel1Img.src = "https://freecsc.com/Images/lemon.png";
+                reel2Img.src = "https://freecsc.com/Images/lemon.png";
+                reel3Img.src = "https://freecsc.com/Images/lemon.png";
+            }
+        </script>
+    </head>
+
+    <body style="text-align:center">
+        <h1>Lucky Nathaniel's Casino</h1>
+        
+        <p>
+            <img id="reel1Img" src="https://freecsc.com/Images/lemon.png" height="250">
+            <img id="reel2Img" src="https://freecsc.com/Images/lemon.png" height="250">
+            <img id="reel3Img" src="https://freecsc.com/Images/lemon.png" height="250">
+        </p>
+
+        <p>
+            <button onclick="Spin()">Click to Spin</button>
+            <button onclick="Reset()">Click to Restart</button>
+        </p>
+        <hr>
+        <p id="resultP">&nbsp;</p>
+    </body>
+</html>
